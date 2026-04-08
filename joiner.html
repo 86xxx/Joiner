@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Roblox Joiner Redirect</title>
+</head>
+<body>
+    <script>
+        // Function to get parameters from the URL (?place_id=...&job_id=...)
+        const urlParams = new URLSearchParams(window.location.search);
+        const placeId = urlParams.get('place_id');
+        const jobId = urlParams.get('job_id');
+
+        if (placeId && jobId) {
+            // This is the magic protocol that forces Roblox to join the specific server
+            const protocolLink = `roblox://experiences/start?placeId=${placeId}&gameInstanceId=${jobId}`;
+            
+            // Redirect the browser to the protocol link
+            window.location.href = protocolLink;
+
+            // Close the tab after a few seconds to keep it clean
+            setTimeout(() => { window.close(); }, 5000);
+        } else {
+            document.write("Missing Place ID or Job ID in the link.");
+        }
+    </script>
+    <p>Attempting to join server... You can close this tab if Roblox opens.</p>
+</body>
+</html>
